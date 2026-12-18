@@ -1,0 +1,102 @@
+{
+  "brand": "EuroDuty & Ship Agent",
+  "version": "1.0.0",
+  "description": "An agentic shipping partner that prices a small parcel between Korea and Germany: EMS or DHL freight, insurance, customs duty, the Union handling fee and import VAT.",
+  "tags": [
+    "agentified-website",
+    "open-agentic-web",
+    "shipping",
+    "customs",
+    "eu",
+    "demo"
+  ],
+  "publisher": {
+    "displayName": "EuroDuty & Ship Agent"
+  },
+  "license": "Apache-2.0",
+  "nanda": {
+    "index": "https://nandaindex.org/",
+    "hosting_path": "smb",
+    "agent_card": "./.well-known/agent-card.json",
+    "agent_facts": "./.well-known/agentfacts.json"
+  },
+  "networks": [
+    {
+      "name": "euroduty_ship",
+      "front_man": "euroduty_agent",
+      "hocon": "./euroduty_ship.network.json",
+      "description": "Price a small parcel between Korea and Germany: EMS or DHL freight, insurance, and the EU import charges since July 2026.",
+      "tags": [
+        "agentified-website",
+        "shipping",
+        "customs",
+        "demo"
+      ],
+      "sample_queries": [
+        "What does a 189 EUR fountain pen weighing 420 g cost to send from Korea to Germany by EMS, including duty and VAT?",
+        "Insure that parcel for 400 EUR instead — how much is the insurance premium?",
+        "What changes if the pen is worth 149 EUR instead of 151 EUR?",
+        "Show a DHL quote on the page for a 4.2 kg parcel worth 380 EUR going from Germany to Korea.",
+        "Which cover does DHL include on a parcel to Korea, and what does more cover cost?",
+        "Can you book the parcel and print the shipping label for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. This site calls no partner network."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "euroduty_ship",
+    "front_man": "euroduty_agent",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#16213a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "euroduty_ship",
+        "front_man": "euroduty_agent",
+        "aliases": [
+          "euroduty_ship",
+          "euroduty_agent"
+        ],
+        "url": "euroduty_ship"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_shipping_rules",
+      "quote_landed_cost",
+      "show_quote"
+    ]
+  }
+}

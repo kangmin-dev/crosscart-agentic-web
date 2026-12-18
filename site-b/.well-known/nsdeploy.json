@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "euroduty_ship",
+      "front_man": "euroduty_agent",
+      "aliases": [
+        "euroduty_ship",
+        "euroduty_agent"
+      ],
+      "url": "euroduty_ship"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

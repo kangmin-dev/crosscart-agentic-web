@@ -1,0 +1,105 @@
+{
+  "brand": "HanDok Craft & Care",
+  "version": "1.0.0",
+  "description": "An agentic demo shop of eight pieces from small Korean and German workshops: choose a piece, keep a cart, have the parcel priced by the EuroDuty & Ship Agent partner, and place a demo order.",
+  "tags": [
+    "agentified-website",
+    "open-agentic-web",
+    "shop",
+    "korea",
+    "germany",
+    "customs",
+    "demo"
+  ],
+  "publisher": {
+    "displayName": "HanDok Craft & Care"
+  },
+  "license": "Apache-2.0",
+  "nanda": {
+    "index": "https://nandaindex.org/",
+    "hosting_path": "smb",
+    "agent_card": "./.well-known/agent-card.json",
+    "agent_facts": "./.well-known/agentfacts.json"
+  },
+  "networks": [
+    {
+      "name": "handok_craft",
+      "front_man": "handok_clerk",
+      "hocon": "./handok_craft.network.json",
+      "description": "Choose a piece from small Korean and German workshops, keep a cart, and have the parcel priced with the shipping partner.",
+      "tags": [
+        "agentified-website",
+        "shop",
+        "demo"
+      ],
+      "sample_queries": [
+        "Which pieces are safe to send as a gift, and what do they cost?",
+        "I have 200 EUR for a gift that cannot break. Choose one piece and add it to my cart.",
+        "What would a parcel with the brass fountain pen and the silk scarf cost to Germany, including shipping, insurance and duty?",
+        "Add the Solingen grooming set and then price the parcel to Korea.",
+        "Add one brass fountain pen, then place the demo order: my name is Mina Park, mina@example.com, and it goes to Germany.",
+        "Can you gift-wrap it, and can I pay by card?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://vermillion-sawine-952fb0.netlify.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This site calls the partner sites in allowed_peers after the visitor agrees on a consent card. No other origin is contacted."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "handok_craft",
+    "front_man": "handok_clerk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1b2a41"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "handok_craft",
+        "front_man": "handok_clerk",
+        "aliases": [
+          "handok_craft",
+          "handok_clerk"
+        ],
+        "url": "handok_craft"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_shop_state",
+      "add_to_cart",
+      "set_cart_quantities",
+      "place_demo_order"
+    ]
+  }
+}

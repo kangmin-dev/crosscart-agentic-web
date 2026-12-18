@@ -1,0 +1,54 @@
+{
+  "org_id": "handok-craft-care",
+  "display_name": "HanDok Craft & Care",
+  "hosting_path": "smb",
+  "domain": "{{SITE_A_DOMAIN}}",
+  "contact_email": "{{CONTACT_EMAIL}}",
+  "registry_url": "{{SITE_A_ORIGIN}}/.well-known/agent-card.json",
+  "media_type": "application/a2a-agent-card+json",
+  "ttl_seconds": 86400,
+  "version": "1.0.0",
+  "description": "Agentic demo shop of eight pieces from small Korean and German workshops: choose a piece, keep a cart, have the parcel priced by the EuroDuty & Ship Agent partner after a consent card, and place a demo order after a browser confirmation.",
+  "tags": [
+    "agentified-website",
+    "open-agentic-web",
+    "shop",
+    "korea",
+    "germany",
+    "customs",
+    "demo"
+  ],
+  "publisher": {
+    "displayName": "HanDok Craft & Care"
+  },
+  "extensions": {
+    "org.cognizant.agentic-web": {
+      "profile": "0.3",
+      "manifestUrl": "{{SITE_A_ORIGIN}}/agent-manifest.json",
+      "networkUrl": "{{SITE_A_ORIGIN}}/handok_craft",
+      "networkFile": "{{SITE_A_ORIGIN}}/handok_craft.network.json",
+      "linksUrl": "{{SITE_A_ORIGIN}}/links.json",
+      "agentCardUrl": "{{SITE_A_ORIGIN}}/.well-known/agent-card.json",
+      "agentFactsUrl": "{{SITE_A_ORIGIN}}/.well-known/agentfacts.json",
+      "frontMan": "handok_clerk"
+    }
+  },
+  "entry_data": {
+    "spec": "worldwide-agentic-web-mvp-0.3",
+    "network": "handok_craft",
+    "frontMan": "handok_clerk",
+    "actions": [
+      "get_shop_state",
+      "add_to_cart",
+      "set_cart_quantities",
+      "place_demo_order"
+    ],
+    "bridgeActions": [
+      "get_shop_state"
+    ],
+    "partnerNetworks": [
+      "{{SITE_B_ORIGIN}}/euroduty_ship"
+    ],
+    "license": "Apache-2.0"
+  }
+}

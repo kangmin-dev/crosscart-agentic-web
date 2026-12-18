@@ -1,0 +1,7 @@
+# Local logs, generated NANDA registration payloads (they carry the contact email), and OS files.
+node_modules/
+__pycache__/
+*.pyc
+nanda/out/
+.DS_Store
+Thumbs.db

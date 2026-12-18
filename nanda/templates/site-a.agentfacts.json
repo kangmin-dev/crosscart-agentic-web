@@ -1,0 +1,75 @@
+{
+  "id": "handok-craft-care",
+  "agent_name": "urn:agent:{{SITE_A_DOMAIN}}:handok_craft",
+  "label": "HanDok Craft & Care",
+  "description": "Agentic demo shop of eight pieces from small Korean and German workshops: choose a piece, keep a cart, have the parcel priced by the EuroDuty & Ship Agent partner after a consent card, and place a demo order after a browser confirmation.",
+  "version": "1.0.0",
+  "documentationUrl": "{{SITE_A_ORIGIN}}/",
+  "jurisdiction": "DE",
+  "provider": {
+    "name": "HanDok Craft & Care",
+    "url": "{{SITE_A_ORIGIN}}/"
+  },
+  "endpoints": {
+    "static": [
+      "{{SITE_A_ORIGIN}}/.well-known/agent-card.json",
+      "{{SITE_A_ORIGIN}}/handok_craft.network.json"
+    ]
+  },
+  "capabilities": {
+    "modalities": [
+      "text"
+    ],
+    "streaming": false,
+    "batch": false,
+    "authentication": {
+      "methods": [
+        "none",
+        "byok"
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "handok_craft",
+      "description": "Answer from the catalog, keep a cart with website_add_to_cart and website_set_cart_quantities, ask the EuroDuty & Ship Agent partner (after a consent card) for a landed-cost quote, and record a demo order with website_place_demo_order after the visitor confirms.",
+      "inputModes": [
+        "text"
+      ],
+      "outputModes": [
+        "text"
+      ],
+      "supportedLanguages": [
+        "en"
+      ]
+    }
+  ],
+  "tags": [
+    "agentified-website",
+    "open-agentic-web",
+    "shop",
+    "korea",
+    "germany",
+    "customs",
+    "demo"
+  ],
+  "openAgenticWeb": {
+    "profile": "0.3",
+    "manifestUrl": "{{SITE_A_ORIGIN}}/agent-manifest.json",
+    "networkUrl": "{{SITE_A_ORIGIN}}/handok_craft",
+    "frontMan": "handok_clerk",
+    "actions": [
+      "get_shop_state",
+      "add_to_cart",
+      "set_cart_quantities",
+      "place_demo_order"
+    ],
+    "bridgeActions": [
+      "get_shop_state"
+    ],
+    "partners": [
+      "{{SITE_B_ORIGIN}}/euroduty_ship"
+    ],
+    "license": "Apache-2.0"
+  }
+}

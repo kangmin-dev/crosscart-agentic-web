@@ -1,0 +1,72 @@
+{
+  "id": "euroduty-ship-agent",
+  "agent_name": "urn:agent:{{SITE_B_DOMAIN}}:euroduty_ship",
+  "label": "EuroDuty & Ship Agent",
+  "description": "Agentic shipping partner for small parcels between Korea and Germany: Korea Post EMS or DHL Paket International freight, insurance, customs duty, the Union handling fee and import VAT, quoted from published carrier tables and the EU rules of 1 July 2026 and 1 November 2026.",
+  "version": "1.0.0",
+  "documentationUrl": "{{SITE_B_ORIGIN}}/",
+  "jurisdiction": "DE",
+  "provider": {
+    "name": "EuroDuty & Ship Agent",
+    "url": "{{SITE_B_ORIGIN}}/"
+  },
+  "endpoints": {
+    "static": [
+      "{{SITE_B_ORIGIN}}/.well-known/agent-card.json",
+      "{{SITE_B_ORIGIN}}/euroduty_ship.network.json"
+    ]
+  },
+  "capabilities": {
+    "modalities": [
+      "text"
+    ],
+    "streaming": false,
+    "batch": false,
+    "authentication": {
+      "methods": [
+        "none",
+        "byok"
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "euroduty_ship",
+      "description": "Read the published freight bands and EU import rules with website_get_shipping_rules, quote a parcel with website_quote_landed_cost, show a quote on the page with website_show_quote, and share get_shipping_rules and quote_landed_cost through the action bridge for partner sites.",
+      "inputModes": [
+        "text"
+      ],
+      "outputModes": [
+        "text"
+      ],
+      "supportedLanguages": [
+        "en"
+      ]
+    }
+  ],
+  "tags": [
+    "agentified-website",
+    "open-agentic-web",
+    "shipping",
+    "customs",
+    "eu",
+    "demo"
+  ],
+  "openAgenticWeb": {
+    "profile": "0.3",
+    "manifestUrl": "{{SITE_B_ORIGIN}}/agent-manifest.json",
+    "networkUrl": "{{SITE_B_ORIGIN}}/euroduty_ship",
+    "frontMan": "euroduty_agent",
+    "actions": [
+      "get_shipping_rules",
+      "quote_landed_cost",
+      "show_quote"
+    ],
+    "bridgeActions": [
+      "get_shipping_rules",
+      "quote_landed_cost"
+    ],
+    "partners": [],
+    "license": "Apache-2.0"
+  }
+}

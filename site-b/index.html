@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EuroDuty &amp; Ship Agent — landed cost for small parcels</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+  <script type="module" src="demo-mode.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <p class="eyebrow">Agent site B · the shipping partner of <a id="partner-link" href="https://kangmin-dev.github.io/handok-agentic-web/">HanDok Craft &amp; Care</a></p>
+    <h1>EuroDuty &amp; Ship Agent</h1>
+    <p class="lede">
+      What a small parcel really costs to the door: Korea Post EMS freight with its optional
+      insurance, or DHL Paket International with the cover it includes — plus the import
+      charges that apply in Germany since 1 July 2026.
+    </p>
+  </header>
+
+  <main>
+    <section id="demo-mode" class="panel demo-panel" aria-labelledby="demo-heading">
+      <p class="eyebrow">Demo mode · no API key needed</p>
+      <h2 id="demo-heading">One-click demo: read the rules → quote 189 € → compare the 150 € boundary → draw it on the page</h2>
+      <p class="hint">
+        Press <strong>Run demo</strong> and watch this site's own <code>website_*</code> actions run
+        in order — every request and response appears in the
+        <a href="#comm-log-section">communication log</a> below, and the quote is drawn in the
+        result panel. No Otari or OpenRouter key is involved.
+      </p>
+      <div class="demo-controls">
+        <button id="demo-run" type="button" class="demo-run">▶ Run demo</button>
+        <span id="demo-status" role="status" class="demo-status">Loading the demo…</span>
+      </div>
+      <ol id="demo-steps" class="demo-steps"></ol>
+      <div id="demo-output" class="demo-output" hidden></div>
+    </section>
+
+    <section class="panel" aria-labelledby="calc-heading">
+      <h2 id="calc-heading">Quote one parcel</h2>
+      <p class="hint">
+        One line per tariff category. Rates are indicative demo figures, not a binding
+        customs decision.
+      </p>
+      <form id="quote-form" novalidate>
+        <div class="field">
+          <label for="lane">Lane</label>
+          <select id="lane" name="lane">
+            <option value="kr_to_de" selected>Korea → Germany · Korea Post EMS</option>
+            <option value="de_to_kr">Germany → Korea · DHL Paket International</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="category">Tariff category</label>
+          <select id="category" name="category"></select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="valueEur">Goods value (EUR)</label>
+            <input id="valueEur" name="valueEur" type="number" min="1" max="5000" step="1" value="189" required>
+          </div>
+          <div class="field">
+            <label for="weightGrams">Packed weight (g)</label>
+            <input id="weightGrams" name="weightGrams" type="number" min="1" max="30000" step="1" value="420" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="insuranceValueEur">Insure this value (EUR, optional)</label>
+          <input id="insuranceValueEur" name="insuranceValueEur" type="number" min="1" max="5000" step="1" placeholder="same as goods value">
+        </div>
+        <button type="submit">Calculate landed cost</button>
+      </form>
+      <div id="quote-result" class="quote-result" hidden></div>
+    </section>
+
+    <section id="boundary-chart-section" class="panel boundary-panel" aria-labelledby="boundary-heading">
+      <h2 id="boundary-heading">149 € vs 151 €: the edge of the EU customs boundary</h2>
+      <p class="hint">
+        One 42 g fountain pen, Korea Post EMS to Germany. 149 € of goods stays at the 3 € flat duty
+        per category; two euros more crosses the 150 € line and the duty is charged by commodity
+        code. Every bar is computed by the same quote engine as the calculator above.
+      </p>
+      <div id="boundary-chart" class="boundary-chart"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="rules-heading">
+      <h2 id="rules-heading">Published rules and prices</h2>
+      <div id="rules-body" class="rules"></div>
+      <p id="disclaimer" class="disclaimer"></p>
+      <p id="service-note" class="service-note">
+        Demo service of the Open Agentic Web Challenge. No parcel is booked, no payment is
+        taken, and no customs declaration is filed from this page.
+      </p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask EuroDuty &amp; Ship Agent</h2>
+      <p>Ask what a parcel costs to the door, which insurance covers it, or how the 2026 import rules work.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section id="comm-log-section" class="panel comm-panel" aria-labelledby="comm-log-heading">
+      <div class="comm-head">
+        <h2 id="comm-log-heading">Live agent communication log</h2>
+        <button id="comm-log-clear" type="button" class="comm-clear">Clear log</button>
+      </div>
+      <p class="hint">
+        Every tool call (<code>website_*</code>) is recorded here as it happens: time, direction,
+        summary and expandable JSON. When HanDok Craft &amp; Care calls this site's bridge, the
+        caller's log shows the A→B request and the B→A reply.
+        <span id="comm-log-count" class="comm-count">0 entries</span>
+      </p>
+      <ol id="comm-log-list" class="comm-list" aria-live="polite" aria-label="Communication log entries"></ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Figures read on 17 December 2026 from
+      <a href="https://www.zoll.de/DE/Fachthemen/Zoelle/Wegfall-der-150-Euro-Zollfreigrenze/wegfall-der-150-euro-zollfreigrenze.html">zoll.de</a>,
+      <a href="https://ems.epost.go.kr/front.Delivery03.postal">Korea Post EMS</a> and
+      <a href="https://www.dhl.de/de/privatkunden/pakete-versenden/weltweit-versenden/land/korea-republik.html">DHL</a>.
+    </p>
+  </footer>
+</body>
+</html>

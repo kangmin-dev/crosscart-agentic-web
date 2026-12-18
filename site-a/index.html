@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HanDok Craft &amp; Care — small workshops, pieces that arrive whole</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+  <script type="module" src="demo-mode.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <p class="eyebrow">Agent site A · demo shop of the Open Agentic Web Challenge</p>
+    <h1>HanDok Craft &amp; Care</h1>
+    <p class="lede">
+      Eight pieces from small workshops in Korea and Germany: brass, steel, leather and
+      silk. Nothing here can break on the way. Ask the assistant to choose, or to price
+      the parcel with our shipping partner before you order.
+    </p>
+  </header>
+
+  <main>
+    <section id="demo-mode" class="panel demo-panel" aria-labelledby="demo-heading">
+      <p class="eyebrow">Demo mode · no API key needed</p>
+      <h2 id="demo-heading">One-click demo: Korean &amp; German pieces → customs quote → 150 € boundary → demo order</h2>
+      <p class="hint">
+        Press <strong>Run demo</strong> and watch every <code>website_*</code> tool call, the A→B
+        action-bridge request to EuroDuty &amp; Ship Agent and its reply appear in real time in the
+        <a href="#comm-log-section">communication log</a> below. The demo runs the same page
+        actions and the same action bridge the assistant uses — no Otari or OpenRouter key is
+        involved.
+      </p>
+      <div class="demo-controls">
+        <button id="demo-run" type="button" class="demo-run">▶ Run demo</button>
+        <span id="demo-status" role="status" class="demo-status">Loading the demo…</span>
+      </div>
+      <ol id="demo-steps" class="demo-steps"></ol>
+      <div id="demo-output" class="demo-output" hidden></div>
+    </section>
+
+    <div class="shop">
+      <section class="catalog-panel" aria-labelledby="catalog-heading">
+        <h2 id="catalog-heading">The pieces</h2>
+        <div id="catalog" class="catalog"></div>
+      </section>
+
+      <aside class="cart-panel" aria-labelledby="cart-heading">
+        <h2 id="cart-heading">Your cart</h2>
+        <p id="cart-count" class="cart-count">empty</p>
+        <ul id="cart" class="cart"></ul>
+        <div id="order-result" class="order-result" hidden></div>
+        <form id="order-form" class="order-form" novalidate>
+          <h3>Demo order</h3>
+          <div class="field">
+            <label for="customerName">Name</label>
+            <input id="customerName" name="customerName" type="text" minlength="2" maxlength="80" required autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" maxlength="120" required autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="country">Send to</label>
+            <select id="country" name="country">
+              <option value="DE" selected>Germany</option>
+              <option value="KR">Korea</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="note">Note (optional)</label>
+            <input id="note" name="note" type="text" maxlength="280" autocomplete="off">
+          </div>
+          <button type="submit">Place demo order</button>
+          <p class="small">Records a demo order in this tab. No payment, no parcel, no email.</p>
+        </form>
+      </aside>
+    </div>
+
+    <section class="panel" aria-labelledby="facts-heading">
+      <h2 id="facts-heading">How this shop works</h2>
+      <dl class="facts">
+        <dt>Dispatch</dt><dd id="dispatch-note"></dd>
+        <dt>Packaging</dt><dd id="packaging-note"></dd>
+        <dt>Gift wrap</dt><dd id="gift-note"></dd>
+        <dt>Insurance</dt><dd id="insurance-note"></dd>
+        <dt>Payment</dt><dd id="payment-note"></dd>
+        <dt>Returns</dt><dd id="returns-note"></dd>
+      </dl>
+      <p class="partner">
+        Freight, insurance and import charges are priced by our shipping partner,
+        <a id="partner-link" href="https://vermillion-sawine-952fb0.netlify.app/">EuroDuty &amp; Ship Agent</a>.
+      </p>
+      <p id="disclaimer" class="disclaimer"></p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask HanDok Craft &amp; Care</h2>
+      <p>Ask which piece suits a gift, change the cart, place a demo order, or have the parcel priced with the shipping partner.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section id="comm-log-section" class="panel comm-panel" aria-labelledby="comm-log-heading">
+      <div class="comm-head">
+        <h2 id="comm-log-heading">Live A ↔ B communication log</h2>
+        <button id="comm-log-clear" type="button" class="comm-clear">Clear log</button>
+      </div>
+      <p class="hint">
+        Every tool call (<code>website_*</code>), partner hand-off and action-bridge request/response
+        is recorded here as it happens: time, direction (<strong>A→B</strong> request /
+        <strong>B→A</strong> reply), summary and expandable JSON.
+        <span id="comm-log-count" class="comm-count">0 entries</span>
+      </p>
+      <ol id="comm-log-list" class="comm-list" aria-live="polite" aria-label="Communication log entries"></ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Demo shop for the Open Agentic Web Challenge. Pieces, workshops and prices are
+      illustrative. The shipping partner quotes from published carrier tables and the
+      EU rules as of 17 December 2026.
+    </p>
+  </footer>
+</body>
+</html>

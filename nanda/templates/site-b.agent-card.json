@@ -1,0 +1,67 @@
+{
+  "name": "EuroDuty & Ship Agent",
+  "description": "Agentic shipping partner for small parcels between Korea and Germany: Korea Post EMS or DHL Paket International freight, insurance, customs duty, the Union handling fee and import VAT, quoted from published carrier tables and the EU rules of 1 July 2026 and 1 November 2026.",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "EuroDuty & Ship Agent",
+    "url": "{{SITE_B_ORIGIN}}/"
+  },
+  "iconUrl": "{{SITE_B_ORIGIN}}/favicon.svg",
+  "documentationUrl": "{{SITE_B_ORIGIN}}/",
+  "supportedInterfaces": [
+    {
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "0.3",
+      "url": "{{SITE_B_ORIGIN}}/euroduty_ship"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "euroduty_ship",
+      "name": "EuroDuty & Ship landed-cost calculator",
+      "description": "Read the published freight bands and EU import rules with website_get_shipping_rules, quote a parcel with website_quote_landed_cost, show a quote on the page with website_show_quote, and share get_shipping_rules and quote_landed_cost through the action bridge for partner sites.",
+      "tags": [
+        "shipping",
+        "customs",
+        "duty",
+        "vat",
+        "korea",
+        "germany",
+        "eu",
+        "agentic-web"
+      ],
+      "examples": [
+        "What does a 189 EUR fountain pen weighing 420 g cost to send from Korea to Germany by EMS, including duty and VAT?",
+        "What changes if the pen is worth 149 EUR instead of 151 EUR?",
+        "Show a DHL quote on the page for a 4.2 kg parcel worth 380 EUR going from Germany to Korea."
+      ]
+    }
+  ],
+  "extensions": [
+    {
+      "uri": "https://github.com/cognizant-ai-labs/agentic-web",
+      "description": "Worldwide Agentic Web MVP Profile 0.3 published files",
+      "required": false,
+      "params": {
+        "profile": "0.3",
+        "manifestUrl": "{{SITE_B_ORIGIN}}/agent-manifest.json",
+        "networkUrl": "{{SITE_B_ORIGIN}}/euroduty_ship",
+        "networkFile": "{{SITE_B_ORIGIN}}/euroduty_ship.network.json",
+        "frontMan": "euroduty_agent",
+        "agentFactsUrl": "{{SITE_B_ORIGIN}}/.well-known/agentfacts.json",
+        "partners": []
+      }
+    }
+  ]
+}
