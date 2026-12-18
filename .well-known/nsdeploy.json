@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "handok_craft",
+      "front_man": "handok_clerk",
+      "aliases": [
+        "handok_craft",
+        "handok_clerk"
+      ],
+      "url": "handok_craft"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
