@@ -1,4 +1,4 @@
-// HanDok Craft & Care network. This file is the source of truth for
+// CrossCart network. This file is the source of truth for
 // handok_craft.network.json.
 //
 // Build and check from this folder:
@@ -8,7 +8,7 @@
 // partner; the orders agent alone can place the demo order.
 {
     "metadata": {
-        "description": "Choose a piece from small Korean and German workshops, put it in the cart, and have the parcel priced with the shipping partner including insurance and import charges.",
+        "description": "CrossCart — choose a piece from small Korean and German workshops, put it in the cart, and have the parcel priced with the shipping partner including insurance and import charges.",
         "sample_queries": [
             "Which pieces are safe to send as a gift, and what do they cost?",
             "I have 200 EUR for a gift that cannot break. Choose one piece and add it to my cart.",
@@ -37,7 +37,7 @@
 
     "commondefs": {
         "replacement_strings": {
-            "site_name": "HanDok Craft & Care",
+            "site_name": "CrossCart",
 
             "grounding_rules": """
 Facts come only from website_* tool results and from this conversation.

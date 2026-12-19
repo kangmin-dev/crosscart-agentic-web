@@ -1,4 +1,4 @@
-// demo-mode.js — the keyless one-click demo on HanDok Craft & Care.
+// demo-mode.js — the keyless one-click demo on CrossCart.
 //
 // A judge without an Otari or OpenRouter key presses "Run demo" and watches the
 // whole story run step by step:

@@ -1,11 +1,11 @@
-# HanDok Craft & Care + EuroDuty & Ship Agent
+# CrossCart + EuroDuty & Ship Agent
 
 Two open agentic websites for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/)
 (deadline 11 January 2027), built on the
 [Worldwide Agentic Web MVP specification 0.3](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md)
 with the [`agentify-website` skill](https://github.com/cognizant-ai-labs/agentic-web/tree/main/skills/agentify-website).
 
-- **Site A — `site-a/` — HanDok Craft & Care.** A demo shop of eight pieces from small
+- **Site A — `site-a/` — CrossCart (Korea–Germany Cross-Border Storefront).** A demo shop of eight pieces from small
   workshops in Korea and Germany: brass and steel, leather, silk. Nothing can break in
   transit. The assistant answers from the catalog, edits the cart and places a demo
   order.
@@ -20,9 +20,9 @@ runtime runs in the visitor's browser, and the visitor brings the LLM key.
 
 ## Live deployments
 
-- **Site A — HanDok Craft & Care (GitHub Pages):** <https://kangmin-dev.github.io/handok-agentic-web/>
+- **Site A — CrossCart (GitHub Pages):** <https://kangmin-dev.github.io/crosscart-agentic-web/>
 - **Site B — EuroDuty & Ship Agent (Netlify):** <https://vermillion-sawine-952fb0.netlify.app/>
-- **Source code:** <https://github.com/kangmin-dev/handok-agentic-web>
+- **Source code:** <https://github.com/kangmin-dev/crosscart-agentic-web>
 
 They live on two different HTTPS hosts, as the agent runtime requires: the visitor's LLM
 key never reaches the partner site, and site A asks for consent before calling site B.

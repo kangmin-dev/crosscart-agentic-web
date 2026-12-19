@@ -1,7 +1,7 @@
 {
-  "brand": "HanDok Craft & Care",
+  "brand": "CrossCart",
   "version": "1.0.0",
-  "description": "An agentic demo shop of eight pieces from small Korean and German workshops: choose a piece, keep a cart, have the parcel priced by the EuroDuty & Ship Agent partner, and place a demo order.",
+  "description": "CrossCart — a Korea–Germany cross-border demo shop of eight pieces from small Korean and German workshops: choose a piece, keep a cart, have the parcel priced by the EuroDuty & Ship Agent partner, and place a demo order.",
   "tags": [
     "agentified-website",
     "open-agentic-web",
@@ -12,7 +12,7 @@
     "demo"
   ],
   "publisher": {
-    "displayName": "HanDok Craft & Care"
+    "displayName": "CrossCart"
   },
   "license": "Apache-2.0",
   "nanda": {
@@ -26,7 +26,7 @@
       "name": "handok_craft",
       "front_man": "handok_clerk",
       "hocon": "./handok_craft.network.json",
-      "description": "Choose a piece from small Korean and German workshops, keep a cart, and have the parcel priced with the shipping partner.",
+      "description": "CrossCart: choose a piece from small Korean and German workshops, keep a cart, and have the parcel priced with the shipping partner.",
       "tags": [
         "agentified-website",
         "shop",

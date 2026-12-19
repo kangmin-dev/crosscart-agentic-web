@@ -1,6 +1,6 @@
 # NANDA Index 등록 준비 & 공식 적합성 검사
 
-이 폴더는 두 사이트(**A — HanDok Craft & Care**, **B — EuroDuty & Ship Agent**)를
+이 폴더는 두 사이트(**A — CrossCart**, **B — EuroDuty & Ship Agent**)를
 [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/) 제출 뒤
 [NANDA Index](https://nandaindex.org/)에 등록하기 위한 선행 작업과 배포용 스크립트를 담는다.
 **실제 등록(POST /api/v1/orgs, 도메인 TXT 인증, 공개 목록 PR)은 배포한 소유자가 한다.**
@@ -87,7 +87,7 @@ curl -sS https://<B>/.well-known/agent-card.json | head -20
 
 [NANDA Index Developers](https://nandaindex.org/developers) 기준. 웹 대시보드
 <https://nandaindex.org/dashboard/orgs/new>에서 해도 되고, 아래처럼 API로 해도 된다.
-`org_id`는 영구 불변이다(`handok-craft-care`, `euroduty-ship-agent` 로 템플릿에 넣어 두었다).
+`org_id`는 영구 불변이다(`crosscart`, `euroduty-ship-agent` 로 템플릿에 넣어 두었다).
 
 ```shell
 # 1) 계정 만들기 → 이메일 인증 링크 확인
@@ -113,16 +113,16 @@ curl -X POST "https://api.nandaindex.org/api/v1/orgs" \
   --data-binary @nanda/out/registration.site-b.json
 
 # 4) 도메인 소유 증명: 챌린지를 받아 DNS TXT 로 게시 → 검증
-curl -X POST "https://api.nandaindex.org/api/v1/orgs/handok-craft-care/domain-challenge" \
+curl -X POST "https://api.nandaindex.org/api/v1/orgs/crosscart/domain-challenge" \
   -H "Authorization: Bearer $TOKEN"
 # 응답 예: record_name "_nanda-challenge.<domain>", record_value "nanda-verify=<token>"
 # DNS 관리 화면에서 위 TXT 레코드를 게시한 뒤:
-curl -X POST "https://api.nandaindex.org/api/v1/orgs/handok-craft-care/verify-domain" \
+curl -X POST "https://api.nandaindex.org/api/v1/orgs/crosscart/verify-domain" \
   -H "Authorization: Bearer $TOKEN"
 # euroduty-ship-agent 도 같은 순서로 반복
 
 # 5) 확인
-curl "https://api.nandaindex.org/api/v1/index/handok-craft-care"
+curl "https://api.nandaindex.org/api/v1/index/crosscart"
 curl "https://api.nandaindex.org/api/v1/index/euroduty-ship-agent"
 ```
 

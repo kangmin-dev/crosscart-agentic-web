@@ -1,6 +1,6 @@
 {
-  "org_id": "handok-craft-care",
-  "display_name": "HanDok Craft & Care",
+  "org_id": "crosscart",
+  "display_name": "CrossCart",
   "hosting_path": "smb",
   "domain": "{{SITE_A_DOMAIN}}",
   "contact_email": "{{CONTACT_EMAIL}}",
@@ -8,7 +8,7 @@
   "media_type": "application/a2a-agent-card+json",
   "ttl_seconds": 86400,
   "version": "1.0.0",
-  "description": "Agentic demo shop of eight pieces from small Korean and German workshops: choose a piece, keep a cart, have the parcel priced by the EuroDuty & Ship Agent partner after a consent card, and place a demo order after a browser confirmation.",
+  "description": "CrossCart — a Korea–Germany cross-border demo shop of eight pieces from small Korean and German workshops: choose a piece, keep a cart, have the parcel priced by the EuroDuty & Ship Agent partner after a consent card, and place a demo order after a browser confirmation.",
   "tags": [
     "agentified-website",
     "open-agentic-web",
@@ -19,7 +19,7 @@
     "demo"
   ],
   "publisher": {
-    "displayName": "HanDok Craft & Care"
+    "displayName": "CrossCart"
   },
   "extensions": {
     "org.cognizant.agentic-web": {

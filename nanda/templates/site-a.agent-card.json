@@ -1,9 +1,9 @@
 {
-  "name": "HanDok Craft & Care",
-  "description": "Agentic demo shop of eight pieces from small Korean and German workshops: choose a piece, keep a cart, have the parcel priced by the EuroDuty & Ship Agent partner after a consent card, and place a demo order after a browser confirmation.",
+  "name": "CrossCart",
+  "description": "CrossCart — a Korea–Germany cross-border demo shop of eight pieces from small Korean and German workshops: choose a piece, keep a cart, have the parcel priced by the EuroDuty & Ship Agent partner after a consent card, and place a demo order after a browser confirmation.",
   "version": "1.0.0",
   "provider": {
-    "organization": "HanDok Craft & Care",
+    "organization": "CrossCart",
     "url": "{{SITE_A_ORIGIN}}/"
   },
   "iconUrl": "{{SITE_A_ORIGIN}}/favicon.svg",
@@ -29,7 +29,7 @@
   "skills": [
     {
       "id": "handok_craft",
-      "name": "HanDok Craft & Care shop assistant",
+      "name": "CrossCart shop assistant",
       "description": "Answer from the catalog, edit the cart with website_add_to_cart and website_set_cart_quantities, ask the EuroDuty & Ship Agent partner for a landed-cost quote, and record a demo order with website_place_demo_order after visitor confirmation.",
       "tags": [
         "shop",
