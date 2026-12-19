@@ -558,9 +558,8 @@ export class DemoRunner {
  * Build the small keyless result cards in #demo-output.
  */
 function mountOutputCards(doc, output) {
-  const cards = new Map();
   const card = (kind, title) => {
-    let node = cards.get(kind);
+    let node = output.querySelector(`.demo-card[data-kind="${kind}"]`);
     if (!node) {
       node = doc.createElement("article");
       node.className = "demo-card";
@@ -571,9 +570,8 @@ function mountOutputCards(doc, output) {
       body.className = "demo-card-body";
       node.append(heading, body);
       output.append(node);
-      cards.set(kind, { node, body });
     }
-    return cards.get(kind).body;
+    return node.querySelector(".demo-card-body");
   };
   const table = (rows) => {
     const element = doc.createElement("table");
