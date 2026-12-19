@@ -1,4 +1,4 @@
-// The HanDok Craft & Care page object.
+// The CrossCart page object.
 //
 // The catalog grid, the cart and the order form all call these methods, and so does
 // site-actions.js, so the assistant and the page follow one set of rules.

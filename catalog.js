@@ -1,4 +1,4 @@
-// The demo catalog of HanDok Craft & Care.
+// The demo catalog of CrossCart.
 //
 // Eight representative pieces from small workshops in Korea and Germany. Everything
 // is metal, leather or silk: nothing here can break in transit, which is the point of
@@ -148,7 +148,7 @@ export const CATALOG = [
  * read action and the shared bridge cannot drift apart.
  */
 export const SHOP_FACTS = {
-  brand: "HanDok Craft & Care",
+  brand: "CrossCart",
   tagline: "Small workshops in Korea and Germany, pieces that arrive whole.",
   dispatch: "Dispatched on Mondays and Thursdays. Cut-off is 12:00 CET on a dispatch day.",
   packaging: "Double-boxed, with the piece wrapped in felt. No glass, no ceramic, no wood in the catalog.",

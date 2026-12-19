@@ -1,4 +1,4 @@
-// Registers HanDok Craft & Care's operations with the agent runtime.
+// Registers CrossCart's operations with the agent runtime.
 // agent-manifest.json loads this module through "actions.module"; only the names in
 // "actions.agentTools" become model tools, called website_<name>.
 //
