@@ -28,7 +28,7 @@ export class AssistantMount {
     "place_demo_order": {
       title: "Place this demo order?",
       sentence: "This records a demo order in this tab only. No payment is taken, no parcel is sent and no email goes out.",
-      confirm: "Place the demo order",
+      confirm: "Place demo order",
       decline: "Don't order",
     },
   };
@@ -256,6 +256,9 @@ export class AssistantMount {
     const dialog = document.createElement("dialog");
     dialog.className = "assistant-review";
     dialog.setAttribute("aria-labelledby", "assistant-review-title");
+    const badge = document.createElement("div");
+    badge.className = "review-badge";
+    badge.textContent = "Confirmation · Demo order only";
     const heading = document.createElement("h2");
     heading.id = "assistant-review-title";
     heading.textContent = content.title;
@@ -264,7 +267,7 @@ export class AssistantMount {
     heading.autofocus = true;
     const sentence = document.createElement("p");
     sentence.textContent = content.sentence;
-    dialog.append(heading, sentence);
+    dialog.append(badge, heading, sentence);
     const exact = document.createElement("details");
     const exactLabel = document.createElement("summary");
     exactLabel.textContent = "Technical details";
@@ -286,16 +289,20 @@ export class AssistantMount {
       // Without readable details, open the exact call, so the visitor still sees it.
       exact.open = true;
     }
+    const actions = document.createElement("div");
+    actions.className = "assistant-review-actions";
     const confirmButton = document.createElement("button");
+    confirmButton.className = "assistant-confirm";
     confirmButton.textContent = content.confirm;
     confirmButton.addEventListener("click", dialog.close.bind(dialog, "confirm"));
     const declineButton = document.createElement("button");
     declineButton.className = "assistant-decline";
     declineButton.textContent = content.decline;
     declineButton.addEventListener("click", dialog.close.bind(dialog, "decline"));
+    actions.append(confirmButton, declineButton);
     // Escape also closes the dialog, without "confirm".
     dialog.addEventListener("close", AssistantMount.finishDialog.bind(null, dialog, resolve));
-    dialog.append(exact, confirmButton, declineButton);
+    dialog.append(exact, actions);
     document.body.append(dialog);
     dialog.showModal();
   }

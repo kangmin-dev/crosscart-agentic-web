@@ -135,6 +135,9 @@ export function askOrderConfirmation(args, cart) {
     const dialog = document.createElement("dialog");
     dialog.className = "assistant-review";
     dialog.setAttribute("aria-labelledby", "demo-review-title");
+    const badge = document.createElement("div");
+    badge.className = "review-badge";
+    badge.textContent = "Confirmation · Demo order only";
     const heading = document.createElement("h2");
     heading.id = "demo-review-title";
     heading.textContent = "Place this demo order?";
@@ -166,18 +169,22 @@ export function askOrderConfirmation(args, cart) {
     const exactText = document.createElement("pre");
     exactText.textContent = `place_demo_order on ${location.origin} (irreversible)\n${JSON.stringify(args, null, 2)}`;
     exact.append(exactLabel, exactText);
+    const actions = document.createElement("div");
+    actions.className = "assistant-review-actions";
     const confirmButton = document.createElement("button");
-    confirmButton.textContent = "Place the demo order";
+    confirmButton.className = "assistant-confirm";
+    confirmButton.textContent = "Place demo order";
     confirmButton.addEventListener("click", () => dialog.close("confirm"));
     const declineButton = document.createElement("button");
     declineButton.className = "assistant-decline";
     declineButton.textContent = "Don't order";
     declineButton.addEventListener("click", () => dialog.close("decline"));
+    actions.append(confirmButton, declineButton);
     dialog.addEventListener("close", () => {
       dialog.remove();
       resolve(dialog.returnValue === "confirm");
     });
-    dialog.append(heading, sentence, list, exact, confirmButton, declineButton);
+    dialog.append(badge, heading, sentence, list, exact, actions);
     document.body.append(dialog);
     dialog.showModal();
   });
