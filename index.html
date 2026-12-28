@@ -24,6 +24,33 @@
   </header>
 
   <main>
+    <section class="flow-strip" aria-label="How CrossCart works">
+      <p class="flow-eyebrow">Two separate websites &middot; Open standard</p>
+      <ol class="flow-steps">
+        <li class="flow-step">
+          <span class="flow-num" aria-hidden="true">01</span>
+          <div class="flow-body">
+            <span class="flow-step-title">Shop</span>
+            <span class="flow-step-desc">Item price only (€165)</span>
+          </div>
+        </li>
+        <li class="flow-step">
+          <span class="flow-num" aria-hidden="true">02</span>
+          <div class="flow-body">
+            <span class="flow-step-title">Shipping &amp; Tax</span>
+            <span class="flow-step-desc">Direct quote (€246.01)</span>
+          </div>
+        </li>
+        <li class="flow-step">
+          <span class="flow-num" aria-hidden="true">03</span>
+          <div class="flow-body">
+            <span class="flow-step-title">You confirm</span>
+            <span class="flow-step-desc">Two clicks (Allow &middot; Order)</span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
     <section id="demo-mode" class="panel demo-panel" aria-labelledby="demo-heading">
       <p class="eyebrow">Demo mode · no API key needed</p>
       <h2 id="demo-heading">One-click demo: Korean &amp; German pieces → customs quote → 150 € boundary → demo order</h2>
@@ -106,7 +133,28 @@
         <div data-ns-slot="header"></div>
         <div class="assistant-panels">
           <div data-ns-slot="chat"></div>
-          <div data-ns-slot="agents"></div>
+          <div class="assistant-side">
+            <div data-ns-slot="agents"></div>
+            <aside class="assistant-guide" aria-labelledby="assistant-guide-title">
+              <h3 id="assistant-guide-title">How it works</h3>
+              <ol class="guide-steps">
+                <li>
+                  <span class="guide-num" aria-hidden="true">01</span>
+                  <div class="guide-text">
+                    <p class="guide-step-title">Ask for total</p>
+                    <p class="guide-step-note">Approve sharing when prompted</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="guide-num" aria-hidden="true">02</span>
+                  <div class="guide-text">
+                    <p class="guide-step-title">Place order</p>
+                    <p class="guide-step-note">Review the sheet, then confirm</p>
+                  </div>
+                </li>
+              </ol>
+            </aside>
+          </div>
         </div>
         <div data-ns-slot="settings"></div>
       </div>
