@@ -4,7 +4,7 @@
 // whole story run step by step:
 //   1. two pieces, one Korean and one German, go into the cart (website_add_to_cart)
 //   2. the cart is priced through site B's real action bridge (quote_landed_cost)
-//   3. 149 / 151 / 189 EUR pens show the 150 EUR customs boundary (three bridge calls)
+//   3. the same 65 g silk scarf at 149 / 151 EUR shows the 150 EUR customs boundary (two bridge calls)
 //   4. the demo order is confirmed in a dialog and placed (website_place_demo_order)
 //
 // Every call goes through the same site action definitions the assistant uses and
@@ -34,9 +34,10 @@ export const DEMO_CART = Object.freeze([
   { id: "silk-scarf", quantity: 1 },
 ]);
 
-/** The three goods values of the boundary comparison (one 42 g pen category). */
-export const BOUNDARY_VALUES = Object.freeze([149, 151, 189]);
-export const BOUNDARY_WEIGHT_GRAMS = 42;
+/** The boundary comparison matches site B's chart: one 65 g silk scarf at 149 and 151 €. */
+export const BOUNDARY_VALUES = Object.freeze([149, 151]);
+export const BOUNDARY_CATEGORY = "silk";
+export const BOUNDARY_WEIGHT_GRAMS = 65;
 
 /** What the demo's step list shows. */
 export const DEMO_STEPS = Object.freeze([
@@ -52,8 +53,8 @@ export const DEMO_STEPS = Object.freeze([
   },
   {
     id: "boundary",
-    title: "Compare 149 € / 151 € / 189 €",
-    description: "A→B action bridge ×3: the 150 € boundary turns the flat 3 € duty into duty by commodity code.",
+    title: "Compare 149 € / 151 €",
+    description: "A→B action bridge ×2: one 65 g silk scarf at 149 € and 151 € shows the flat 3 € duty turn into duty by commodity code.",
   },
   {
     id: "order",
@@ -79,10 +80,10 @@ export function quoteItemsFromCart(cart) {
 }
 
 /**
- * Read the three boundary quotes into one comparison.
+ * Read the two boundary quotes into one comparison.
  *
  * :param quotes: [{valueEur, quote}] in ascending goods value.
- * :return: {rows, delta151vs149, delta151vs149Percent}.
+ * :return: {rows, delta151vs149}.
  */
 export function boundarySummary(quotes) {
   const rows = quotes.map(({ valueEur, quote }) => ({
@@ -501,13 +502,13 @@ export class DemoRunner {
     return data;
   }
 
-  /** Step 3: quote the pen at 149, 151 and 189 EUR to show the boundary. */
+  /** Step 3: quote one 65 g silk scarf at 149 and 151 EUR to show the boundary. */
   async compareBoundary() {
     const quotes = [];
     for (const valueEur of BOUNDARY_VALUES) {
       const args = {
         lane: "kr_to_de",
-        items: [{ category: "pen", valueEur, weightGrams: BOUNDARY_WEIGHT_GRAMS }],
+        items: [{ category: BOUNDARY_CATEGORY, valueEur, weightGrams: BOUNDARY_WEIGHT_GRAMS }],
       };
       const quote = await this.callBridge("quote_landed_cost", args);
       if (!quote?.ok) {
@@ -628,7 +629,7 @@ function mountOutputCards(doc, output) {
         callout("Indicative demo figures from the rules read 17 Dec 2026; duty rates are example rates, not a binding customs decision."),
       );
     } else if (kind === "boundary") {
-      const body = card("boundary", "Step 3 · The 150 € customs boundary (one 42 g pen, KR → DE)");
+      const body = card("boundary", "Step 3 · The 150 € customs boundary (one 65 g silk scarf, KR → DE)");
       const { rows, delta151vs149 } = data.summary;
       const max = Math.max(...rows.map((row) => row.landedTotalEur));
       const bars = doc.createElement("div");
@@ -655,7 +656,7 @@ function mountOutputCards(doc, output) {
       link.href = `${String(data.linkUrl || "").replace(/\/$/, "/")}#boundary-chart-section`;
       link.target = "_blank";
       link.rel = "noopener";
-      link.textContent = "Open the full 149 / 151 / 189 € chart on EuroDuty & Ship Agent ↗";
+      link.textContent = "Open the full 149 / 151 € chart on EuroDuty & Ship Agent ↗";
       body.replaceChildren(
         bars,
         callout(`151 € costs ${EUR.format(delta151vs149)} more at the door than 149 € (${EUR.format(rows[1].landedTotalEur)} vs ${EUR.format(rows[0].landedTotalEur)}): the flat 3 € duty turns into duty by commodity code above 150 €.`),
