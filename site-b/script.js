@@ -104,7 +104,7 @@ export class AppPage {
     }
     return {
       lane: form.elements.lane?.value || "kr_to_de",
-      category: form.elements.category?.value || "pen",
+      category: form.elements.category?.value || "silk",
       valueEur: Number(form.elements.valueEur?.value || 0),
       weightGrams: Number(form.elements.weightGrams?.value || 0),
       insuranceValueEur: form.elements.insuranceValueEur?.value
@@ -241,6 +241,10 @@ export class AppPage {
         option.value = key;
         option.textContent = `${key} — ${value.label}`;
         select.append(option);
+      }
+      // The page's example parcel is the silk scarf; start the form on its category.
+      if (select.querySelector('option[value="silk"]')) {
+        select.value = "silk";
       }
     }
     this.renderRules();

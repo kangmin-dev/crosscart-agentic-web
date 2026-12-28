@@ -1,4 +1,5 @@
-// boundary-chart.js — the 149 € / 151 € / 189 € comparison of the EU customs boundary.
+// boundary-chart.js — the 149 € / 151 € comparison of the EU customs boundary,
+// quoted for the same silk scarf the demo shop sells.
 //
 // Every figure comes from quote() in quote-engine.js, so the chart can never drift
 // from the quotes the assistant and the calculator give. The SVG is built here as
@@ -6,11 +7,14 @@
 
 import { quote } from "./quote-engine.js";
 
-/** The three goods values the chart compares (one fountain-pen tariff category). */
-export const BOUNDARY_VALUES = Object.freeze([149, 151, 189]);
+/** The two goods values the chart compares (one silk-scarf tariff category). */
+export const BOUNDARY_VALUES = Object.freeze([149, 151]);
 
-/** The packed weight the example pen is quoted at. */
-export const BOUNDARY_WEIGHT_GRAMS = 42;
+/** The tariff category the scarf belongs to (HS 6214, silk scarves and shawls). */
+export const BOUNDARY_CATEGORY = "silk";
+
+/** The packed weight the silk scarf is quoted at. */
+export const BOUNDARY_WEIGHT_GRAMS = 65;
 
 /** Fill colours for the five stacked segments. */
 export const CHART_COLORS = Object.freeze({
@@ -36,15 +40,15 @@ export function money(value) {
 }
 
 /**
- * Quote the pen at 149, 151 and 189 EUR through the real quote engine.
+ * Quote the silk scarf at 149 and 151 EUR through the real quote engine.
  *
- * :return: Three rows with the engine's own figures for every component.
+ * :return: Two rows with the engine's own figures for every component.
  */
 export function boundaryComparison() {
   return BOUNDARY_VALUES.map((goodsValueEur) => {
     const result = quote({
       lane: "kr_to_de",
-      items: [{ category: "pen", valueEur: goodsValueEur, weightGrams: BOUNDARY_WEIGHT_GRAMS }],
+      items: [{ category: BOUNDARY_CATEGORY, valueEur: goodsValueEur, weightGrams: BOUNDARY_WEIGHT_GRAMS }],
     });
     if (!result.ok) {
       throw new Error(`The quote engine refused the ${goodsValueEur} EUR boundary example: ${result.reason}`);
@@ -122,8 +126,8 @@ export function boundaryChartSvg(rows = boundaryComparison()) {
 
   const parts = [];
   parts.push(`<svg class="boundary-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="boundary-chart-title boundary-chart-desc">`);
-  parts.push(`<title id="boundary-chart-title">EU customs boundary: 149, 151 and 189 EUR of goods arriving in Germany</title>`);
-  parts.push(`<desc id="boundary-chart-desc">Stacked bars compare goods, shipping and insurance, customs duty, the Union handling fee and import VAT for one 42 gram fountain pen sent by Korea Post EMS. ${rows.map((row) => `${row.goodsValueEur} EUR of goods costs ${money(row.landedTotalEur)} EUR landed`).join("; ")}.</desc>`);
+  parts.push(`<title id="boundary-chart-title">EU customs boundary: 149 and 151 EUR of goods arriving in Germany</title>`);
+  parts.push(`<desc id="boundary-chart-desc">Stacked bars compare goods, shipping and insurance, customs duty, the Union handling fee and import VAT for one 65 gram silk scarf sent by Korea Post EMS. ${rows.map((row) => `${row.goodsValueEur} EUR of goods costs ${money(row.landedTotalEur)} EUR landed`).join("; ")}.</desc>`);
 
   // Annotation: what the 2 EUR step across the boundary does.
   if (rows.length >= 2) {
@@ -191,7 +195,7 @@ export function boundaryTable(doc, rows = boundaryComparison()) {
   const headRow = doc.createElement("tr");
   const firstHead = doc.createElement("th");
   firstHead.scope = "col";
-  firstHead.textContent = "Line (one 42 g pen, Korea → Germany, EMS)";
+  firstHead.textContent = "Line (one 65 g silk scarf, Korea → Germany, EMS)";
   headRow.append(firstHead);
   for (const row of rows) {
     const th = doc.createElement("th");

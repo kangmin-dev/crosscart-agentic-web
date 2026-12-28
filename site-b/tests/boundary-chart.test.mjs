@@ -1,5 +1,5 @@
-// Tests for the 149 / 151 / 189 EUR boundary chart: every figure must come from
-// quote-engine.js unchanged, and the SVG must be self-contained.
+// Tests for the 149 / 151 EUR boundary chart of the silk scarf: every figure must come
+// from quote-engine.js unchanged, and the SVG must be self-contained.
 // Run from the workspace root with Node 22:
 //   node --test "site-a/tests/*.test.mjs" "site-b/tests/*.test.mjs"
 import assert from "node:assert/strict";
@@ -7,7 +7,9 @@ import test from "node:test";
 
 import { quote } from "../quote-engine.js";
 import {
+  BOUNDARY_CATEGORY,
   BOUNDARY_VALUES,
+  BOUNDARY_WEIGHT_GRAMS,
   CHART_SEGMENTS,
   boundaryChartSvg,
   boundaryComparison,
@@ -15,14 +17,16 @@ import {
   money,
 } from "../boundary-chart.js";
 
-test("the three comparison rows equal quote-engine.js for 149, 151 and 189 EUR", () => {
+test("the two comparison rows equal quote-engine.js for 149 and 151 EUR of silk scarf", () => {
   const rows = boundaryComparison();
-  assert.deepEqual(BOUNDARY_VALUES, [149, 151, 189]);
-  assert.equal(rows.length, 3);
+  assert.deepEqual(BOUNDARY_VALUES, [149, 151]);
+  assert.equal(BOUNDARY_CATEGORY, "silk");
+  assert.equal(BOUNDARY_WEIGHT_GRAMS, 65);
+  assert.equal(rows.length, 2);
   for (const row of rows) {
     const engine = quote({
       lane: "kr_to_de",
-      items: [{ category: "pen", valueEur: row.goodsValueEur, weightGrams: 42 }],
+      items: [{ category: "silk", valueEur: row.goodsValueEur, weightGrams: 65 }],
     });
     assert.equal(engine.ok, true);
     assert.equal(row.goodsEur, engine.total.goodsEur);
@@ -45,27 +49,28 @@ test("the three comparison rows equal quote-engine.js for 149, 151 and 189 EUR",
   }
 });
 
-test("the boundary figures are the known test values", () => {
+test("the boundary figures are the known silk scarf test values", () => {
   const rows = boundaryComparison();
-  assert.deepEqual(rows.map((row) => row.regime), ["flat", "tariff", "tariff"]);
-  assert.deepEqual(rows.map((row) => row.customsDutyEur), [3, 5.59, 6.99]);
-  assert.deepEqual(rows.map((row) => row.unionHandlingEur), [2, 2, 2]);
-  assert.deepEqual(rows.map((row) => row.shippingInsuranceEur), [28.39, 28.39, 28.72]);
-  assert.deepEqual(rows.map((row) => row.vatEur), [34.27, 35.14, 42.63]);
-  assert.deepEqual(rows.map((row) => row.landedTotalEur), [216.66, 222.12, 269.34]);
+  assert.deepEqual(rows.map((row) => row.regime), ["flat", "tariff"]);
+  assert.deepEqual(rows.map((row) => row.customsDutyEur), [3, 10.42]);
+  assert.deepEqual(rows.map((row) => row.unionHandlingEur), [2, 2]);
+  assert.deepEqual(rows.map((row) => row.shippingInsuranceEur), [28.39, 28.39]);
+  assert.deepEqual(rows.map((row) => row.vatEur), [34.27, 36.06]);
+  assert.deepEqual(rows.map((row) => row.landedTotalEur), [216.66, 227.87]);
+  assert.deepEqual(rows.map((row) => row.demoRatePercent), [6.9, 6.9]);
 });
 
-test("the 151 vs 149 EUR difference is 5.46 EUR: 2 goods + 2.59 duty + 0.87 VAT", () => {
+test("the 151 vs 149 EUR difference is 11.21 EUR: 2 goods + 7.42 duty + 1.79 VAT", () => {
   const delta = boundaryDelta(boundaryComparison());
-  assert.equal(delta.deltaEur, 5.46);
+  assert.equal(delta.deltaEur, 11.21);
   assert.equal(delta.goodsDeltaEur, 2);
-  assert.equal(delta.dutyDeltaEur, 2.59);
-  assert.equal(delta.vatDeltaEur, 0.87);
+  assert.equal(delta.dutyDeltaEur, 7.42);
+  assert.equal(delta.vatDeltaEur, 1.79);
   assert.equal(Math.round((delta.goodsDeltaEur + delta.dutyDeltaEur + delta.vatDeltaEur) * 100) / 100, delta.deltaEur);
   assert.equal(money(216.66), "216.66");
 });
 
-test("the SVG shows all three totals, every component and the delta with no external dependency", () => {
+test("the SVG shows both totals, every component and the delta with no external dependency", () => {
   const rows = boundaryComparison();
   const svg = boundaryChartSvg(rows);
   assert.match(svg, /^<svg class="boundary-svg"/);
@@ -74,17 +79,23 @@ test("the SVG shows all three totals, every component and the delta with no exte
   assert.match(svg, /<desc id="boundary-chart-desc">/);
   assert.match(svg, /<\/svg>$/);
 
-  // Totals and goods values.
-  for (const total of ["216.66", "222.12", "269.34"]) {
+  // Totals and goods values — only two bars, 149 and 151.
+  for (const total of ["216.66", "227.87"]) {
     assert.ok(svg.includes(`${total} €`), `missing total ${total}`);
   }
-  for (const value of ["149 € goods", "151 € goods", "189 € goods"]) {
+  for (const value of ["149 € goods", "151 € goods"]) {
     assert.ok(svg.includes(value), `missing ${value}`);
   }
+  assert.ok(!svg.includes("189"), "the removed third bar must not appear");
+  assert.ok(!/fountain pen/i.test(svg), "the chart no longer talks about a fountain pen");
+  assert.ok(!/\b42\s*(?:g|gram)\b/i.test(svg), "the chart no longer quotes a 42 g item");
+  assert.match(svg, /65 gram silk scarf/);
+
   // Duty regime labels: flat below the line, commodity code above it.
   assert.ok(svg.includes("≤ 150 €: flat 3 € duty"));
   assert.ok(svg.includes("&gt; 150 €: duty by commodity code"));
-  assert.ok(svg.includes("+5.46 € at the door"));
+  assert.ok(svg.includes("+11.21 € at the door"));
+  assert.ok(svg.includes("duty 3.00 € flat becomes 10.42 € by commodity code"));
 
   // All five segments are drawn and named in the legend.
   for (const segment of CHART_SEGMENTS) {
@@ -94,9 +105,9 @@ test("the SVG shows all three totals, every component and the delta with no exte
   }
   // Each bar has one rect per segment, and each rect carries a tooltip title.
   const rects = svg.match(/<rect [^>]*>/g) || [];
-  // 3 bars × 5 segments + 5 legend swatches.
-  assert.equal(rects.length, 3 * CHART_SEGMENTS.length + CHART_SEGMENTS.length);
-  assert.equal((svg.match(/<title>/g) || []).length, 3 * CHART_SEGMENTS.length);
+  // 2 bars × 5 segments + 5 legend swatches.
+  assert.equal(rects.length, 2 * CHART_SEGMENTS.length + CHART_SEGMENTS.length);
+  assert.equal((svg.match(/<title>/g) || []).length, 2 * CHART_SEGMENTS.length);
 
   // Self-contained: only the SVG namespace is an http URL; no script, image or link.
   const httpMatches = svg.match(/https?:\/\/[^\s"'<]+/g) || [];

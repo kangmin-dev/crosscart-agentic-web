@@ -3,8 +3,8 @@
 // No API key is needed: the demo calls this site's own website_* action definitions
 // in order and writes every request and response to the live communication log.
 //   1. website_get_shipping_rules   (read the published tables)
-//   2. website_quote_landed_cost    (one 189 € pen, Korea → Germany, EMS)
-//   3. website_quote_landed_cost ×3 (149 / 151 / 189 € boundary)
+//   2. website_quote_landed_cost    (one 165 € silk scarf, Korea → Germany, EMS)
+//   3. website_quote_landed_cost ×2 (149 / 151 € boundary, same silk scarf)
 //   4. website_show_quote           (draw the quote in the page's result panel)
 //
 // The runner takes its dependencies as arguments, so Node tests can run it directly.
@@ -12,7 +12,7 @@
 import { App } from "./script.js";
 import { registerActions as registerSiteActions } from "./site-actions.js";
 import { commLog, DIRECTIONS, summarize } from "./comm-log.js";
-import { BOUNDARY_VALUES, BOUNDARY_WEIGHT_GRAMS, boundaryDelta } from "./boundary-chart.js";
+import { BOUNDARY_CATEGORY, BOUNDARY_VALUES, BOUNDARY_WEIGHT_GRAMS, boundaryDelta } from "./boundary-chart.js";
 
 const EUR = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
 
@@ -24,25 +24,25 @@ export const DEMO_STEPS = Object.freeze([
   },
   {
     id: "quote",
-    title: "Quote one 189 € pen to Germany",
+    title: "Quote one 165 € silk scarf to Germany",
     description: "website_quote_landed_cost: EMS freight, insurance, duty by commodity code, handling fee and VAT.",
   },
   {
     id: "boundary",
-    title: "Compare 149 € / 151 € / 189 €",
-    description: "website_quote_landed_cost ×3 shows how the 150 € boundary changes the duty regime.",
+    title: "Compare 149 € / 151 €",
+    description: "website_quote_landed_cost ×2 shows how the 150 € boundary changes the duty regime.",
   },
   {
     id: "show",
     title: "Draw the quote on the page",
-    description: "website_show_quote replaces the page's result panel with the 189 € quote.",
+    description: "website_show_quote replaces the page's result panel with the 165 € quote.",
   },
 ]);
 
-/** The example parcel the quote steps use. */
+/** The example parcel the quote steps use: the same silk scarf the shop sells. */
 export const DEMO_REQUEST = Object.freeze({
   lane: "kr_to_de",
-  items: Object.freeze([{ category: "pen", valueEur: 189, weightGrams: BOUNDARY_WEIGHT_GRAMS }]),
+  items: Object.freeze([{ category: BOUNDARY_CATEGORY, valueEur: 165, weightGrams: BOUNDARY_WEIGHT_GRAMS }]),
 });
 
 /**
@@ -89,7 +89,7 @@ export class DemoRunner {
     });
     try {
       await this.stepped("rules", () => this.readRules());
-      await this.stepped("quote", () => this.quotePen());
+      await this.stepped("quote", () => this.quoteScarf());
       await this.stepped("boundary", () => this.compareBoundary());
       await this.stepped("show", () => this.showQuote());
       this.log.add({
@@ -180,7 +180,7 @@ export class DemoRunner {
     return data;
   }
 
-  async quotePen() {
+  async quoteScarf() {
     const result = await this.callLocal("quote_landed_cost", DEMO_REQUEST);
     if (!result?.ok) {
       throw new Error(result?.reason || "quote_landed_cost was refused.");
@@ -193,7 +193,7 @@ export class DemoRunner {
   async compareBoundary() {
     const quotes = [];
     for (const valueEur of BOUNDARY_VALUES) {
-      const args = { lane: "kr_to_de", items: [{ category: "pen", valueEur, weightGrams: BOUNDARY_WEIGHT_GRAMS }] };
+      const args = { lane: "kr_to_de", items: [{ category: BOUNDARY_CATEGORY, valueEur, weightGrams: BOUNDARY_WEIGHT_GRAMS }] };
       const quote = await this.callLocal("quote_landed_cost", args);
       if (!quote?.ok) {
         throw new Error(quote?.reason || `quote_landed_cost was refused for ${valueEur} EUR.`);
@@ -276,7 +276,7 @@ function mountOutputCards(doc, output) {
       );
     } else if (kind === "quote") {
       const q = data.quote;
-      card("quote", "Step 2 · 189 € pen, Korea → Germany").replaceChildren(
+      card("quote", "Step 2 · 165 € silk scarf, Korea → Germany").replaceChildren(
         table([
           ["Goods", EUR.format(q.total.goodsEur)],
           ["EMS freight", EUR.format(q.total.shippingEur)],
@@ -288,7 +288,7 @@ function mountOutputCards(doc, output) {
         ]),
       );
     } else if (kind === "boundary") {
-      const body = card("boundary", "Step 3 · 149 / 151 / 189 € boundary");
+      const body = card("boundary", "Step 3 · 149 / 151 € boundary");
       const rows = data.rows;
       const max = Math.max(...rows.map((row) => row.landedTotalEur));
       const bars = doc.createElement("div");
@@ -317,7 +317,7 @@ function mountOutputCards(doc, output) {
       );
     } else if (kind === "show") {
       card("show", "Step 4 · Quote drawn on the page").replaceChildren(
-        callout(`The result panel above now shows the 189 € quote (quote #${data.quoteCount}). The same numbers appear in the chart below.`),
+        callout(`The result panel above now shows the 165 € quote (quote #${data.quoteCount}). The same numbers appear in the chart below.`),
       );
     }
   };

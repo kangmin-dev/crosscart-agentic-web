@@ -33,9 +33,9 @@
         "demo"
       ],
       "sample_queries": [
-        "What does a 189 EUR fountain pen weighing 420 g cost to send from Korea to Germany by EMS, including duty and VAT?",
+        "What does a 165 EUR silk scarf weighing 65 g cost to send from Korea to Germany by EMS, including duty and VAT?",
         "Insure that parcel for 400 EUR instead — how much is the insurance premium?",
-        "What changes if the pen is worth 149 EUR instead of 151 EUR?",
+        "What changes if the silk scarf is worth 149 EUR instead of 151 EUR?",
         "Show a DHL quote on the page for a 4.2 kg parcel worth 380 EUR going from Germany to Korea.",
         "Which cover does DHL include on a parcel to Korea, and what does more cover cost?",
         "Can you book the parcel and print the shipping label for me?"

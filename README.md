@@ -26,6 +26,9 @@ runtime runs in the visitor's browser, and the visitor brings the LLM key.
 
 They live on two different HTTPS hosts, as the agent runtime requires: the visitor's LLM
 key never reaches the partner site, and site A asks for consent before calling site B.
+The two sites connect directly through the open Agentic Web standard — a USB-style socket
+any independent shop, courier or customs site can plug into, not a custom one-off API
+deal.
 
 ## Run it locally
 
@@ -67,12 +70,12 @@ OpenRouter key is needed: the demo calls the same `website_*` site action defini
 assistant calls, and on site A it opens site B's real hidden-frame action bridge.
 
 - **Site A** runs four steps: `website_add_to_cart` ×2 (a German pen and a Korean silk scarf),
-  `website_quote_landed_cost` through the A→B action bridge, three boundary quotes
-  (149 / 151 / 189 €), then `website_get_shop_state` + a confirmation dialog +
+  `website_quote_landed_cost` through the A→B action bridge, two boundary quotes for one
+  65 g silk scarf (149 € vs 151 €), then `website_get_shop_state` + a confirmation dialog +
   `website_place_demo_order` (buyer `Mina Park`, `mina@example.com`).
-- **Site B** runs `website_get_shipping_rules`, `website_quote_landed_cost` (189 € pen),
-  the three boundary quotes, and `website_show_quote`, which draws the quote in the page's
-  result panel.
+- **Site B** runs `website_get_shipping_rules`, `website_quote_landed_cost` (165 € silk
+  scarf), the two boundary quotes (149 € vs 151 €), and `website_show_quote`, which draws
+  the quote in the page's result panel.
 
 Every call lands in the **communication log** panel below the assistant (`#comm-log-section`):
 local timestamp, direction badge (`A→B` request / `B→A` reply / `A local` / `B local`),
@@ -81,17 +84,17 @@ same panel follows the runtime `TraceBus` (`mapTraceEvent` in `comm-log.js`). Wh
 calls site B's bridge while site B is open in another tab, site B's own log receives the
 same A→B / B→A pair over `BroadcastChannel`.
 
-Site B also shows the **149 € vs 151 € vs 189 €** boundary chart
+Site B also shows the **149 € vs 151 €** boundary chart
 (`site-b/boundary-chart.js`, `#boundary-chart-section`): a self-contained SVG stacked bar
-chart plus exact-figure table, computed live by `quote-engine.js` for one 42 g pen:
+chart plus exact-figure table, computed live by `quote-engine.js` for one 65 g silk scarf
+(two bars):
 
 | Goods | Regime | Duty | Handling | Shipping + insurance | VAT 19 % | Landed |
 | --- | --- | --- | --- | --- | --- | --- |
 | 149 € | flat 3 €/category | 3.00 € | 2.00 € | 28.39 € | 34.27 € | **216.66 €** |
-| 151 € | duty by commodity code | 5.59 € | 2.00 € | 28.39 € | 35.14 € | **222.12 €** |
-| 189 € | duty by commodity code | 6.99 € | 2.00 € | 28.72 € | 42.63 € | **269.34 €** |
+| 151 € | duty by commodity code | 10.42 € | 2.00 € | 28.39 € | 36.06 € | **227.87 €** |
 
-151 € of goods costs 5.46 € more at the door than 149 € (+2.00 goods, +2.59 duty, +0.87 VAT).
+151 € of goods costs 11.21 € more at the door than 149 € (+2.00 goods, +7.42 duty, +1.79 VAT).
 
 ## NANDA Index registration package
 
