@@ -19,7 +19,9 @@ globalThis.document = {
 const { App } = await import("../script.js");
 const { quote } = await import("../../site-b/quote-engine.js");
 const {
+  BOUNDARY_CATEGORY,
   BOUNDARY_VALUES,
+  BOUNDARY_WEIGHT_GRAMS,
   DEMO_BUYER,
   DEMO_STEPS,
   DemoRunner,
@@ -78,15 +80,18 @@ test("the demo cart quote request is built from the cart's own lines", () => {
   ]);
 });
 
-test("boundarySummary reads the three quotes and the 5.46 EUR difference", () => {
+test("boundarySummary reads the two silk-scarf quotes and the 11.21 EUR difference", () => {
+  assert.deepEqual(BOUNDARY_VALUES, [149, 151]);
+  assert.equal(BOUNDARY_CATEGORY, "silk");
+  assert.equal(BOUNDARY_WEIGHT_GRAMS, 65);
   const quotes = BOUNDARY_VALUES.map((valueEur) => ({
     valueEur,
-    quote: quote({ lane: "kr_to_de", items: [{ category: "pen", valueEur, weightGrams: 42 }] }),
+    quote: quote({ lane: "kr_to_de", items: [{ category: BOUNDARY_CATEGORY, valueEur, weightGrams: BOUNDARY_WEIGHT_GRAMS }] }),
   }));
   const summary = boundarySummary(quotes);
-  assert.deepEqual(summary.rows.map((row) => row.landedTotalEur), [216.66, 222.12, 269.34]);
-  assert.deepEqual(summary.rows.map((row) => row.regime), ["flat", "tariff", "tariff"]);
-  assert.equal(summary.delta151vs149, 5.46);
+  assert.deepEqual(summary.rows.map((row) => row.landedTotalEur), [216.66, 227.87]);
+  assert.deepEqual(summary.rows.map((row) => row.regime), ["flat", "tariff"]);
+  assert.equal(summary.delta151vs149, 11.21);
 });
 
 test("a full demo run adds both pieces, quotes through the bridge, compares the boundary and places the demo order", async () => {
@@ -143,10 +148,12 @@ test("a full demo run adds both pieces, quotes through the bridge, compares the 
   assert.equal(quoted.data.quote.total.unionHandlingEur, 4);
   assert.equal(quoted.data.quote.total.vatEur, 76.52);
 
-  // Step 3: the three boundary quotes match the engine.
+  // Step 3: the two boundary quotes match the engine (same 65 g silk scarf as site B).
   const boundary = outputs.find((entry) => entry.kind === "boundary");
-  assert.deepEqual(boundary.data.summary.rows.map((row) => row.landedTotalEur), [216.66, 222.12, 269.34]);
-  assert.equal(boundary.data.summary.delta151vs149, 5.46);
+  assert.deepEqual(boundary.data.summary.rows.map((row) => row.valueEur), [149, 151]);
+  assert.deepEqual(boundary.data.summary.rows.map((row) => row.landedTotalEur), [216.66, 227.87]);
+  assert.deepEqual(boundary.data.summary.rows.map((row) => row.regime), ["flat", "tariff"]);
+  assert.equal(boundary.data.summary.delta151vs149, 11.21);
 
   // Step 4: the demo order is recorded in the tab and the cart is emptied.
   const ordered = outputs.find((entry) => entry.kind === "order");
@@ -159,20 +166,24 @@ test("a full demo run adds both pieces, quotes through the bridge, compares the 
   assert.equal(page.latestOrder.number, ordered.data.order.number);
   assert.equal(page.cart.describe().itemCount, 0);
 
-  // The bridge carried one catalog read and four quote calls (cart + three boundary values).
+  // The bridge carried one catalog read and three quote calls (cart + two boundary values).
   const bridgeClient = partnerFactory.client;
   assert.equal(bridgeClient.connects, 1);
   assert.equal(bridgeClient.requests.filter((request) => request.type === "catalog").length, 1);
   const quoteCalls = bridgeClient.requests.filter((request) => request.type === "execute");
-  assert.equal(quoteCalls.length, 4);
+  assert.equal(quoteCalls.length, 3);
   assert.deepEqual(
     quoteCalls.slice(1).map((request) => request.payload.args.items[0].valueEur),
-    [149, 151, 189],
+    [149, 151],
   );
+  assert.ok(quoteCalls.slice(1).every((request) => {
+    const item = request.payload.args.items[0];
+    return item.category === "silk" && item.weightGrams === 65;
+  }));
   assert.ok(quoteCalls.every((request) => request.payload.name === "quote_landed_cost" && request.payload.slyData !== undefined));
   assert.equal(bridgeClient.disposed, true);
 
-  // The communication log shows the directions, twelve local tool entries (six calls) and
+  // The communication log shows the directions, eight local tool entries (four calls) and
   // the A→B / B→A pairs for every bridge request.
   const entries = log.snapshot();
   const directions = new Set(entries.map((entry) => entry.direction));
@@ -193,11 +204,15 @@ test("a full demo run adds both pieces, quotes through the bridge, compares the 
 
   const bridgeRequests = entries.filter((entry) => entry.direction === DIRECTIONS.A_TO_B && entry.title === "website_quote_landed_cost");
   const bridgeReplies = entries.filter((entry) => entry.direction === DIRECTIONS.B_TO_A && entry.title === "website_quote_landed_cost");
-  assert.equal(bridgeRequests.length, 4);
-  assert.equal(bridgeReplies.length, 4);
+  assert.equal(bridgeRequests.length, 3);
+  assert.equal(bridgeReplies.length, 3);
   assert.ok(bridgeReplies.every((entry) => entry.status === "ok" && entry.payload && entry.payload.ok === true));
-  // Each boundary value travelled as its own A→B request.
-  assert.deepEqual(bridgeRequests.slice(1).map((entry) => entry.payload.arguments.items[0].valueEur), [149, 151, 189]);
+  // Each boundary value travelled as its own A→B request for the 65 g silk scarf.
+  assert.deepEqual(bridgeRequests.slice(1).map((entry) => entry.payload.arguments.items[0].valueEur), [149, 151]);
+  assert.ok(bridgeRequests.slice(1).every((entry) => {
+    const item = entry.payload.arguments.items[0];
+    return item.category === "silk" && item.weightGrams === 65;
+  }));
   // Every request has a response and a JSON payload the panel can expand.
   assert.ok(entries.every((entry) => entry.payload !== null));
   // Requests and replies are interleaved in time order.
